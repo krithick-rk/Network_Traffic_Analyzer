@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg:       #0a0e1a;
+    --color-card:     #0f1629;
+    --color-border:   #1e2d4a;
+    --color-accent:   #00d4ff;
+    --color-danger:   #ff3b3b;
+    --color-warn:     #ffb800;
+    --color-success:  #00ff88;
+  }
+
+  * {
+    @apply border-cyber-border;
+  }
+
+  body {
+    @apply bg-cyber-bg text-cyber-text font-sans antialiased;
+    scrollbar-width: thin;
+    scrollbar-color: #1e2d4a #0a0e1a;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #0a0e1a; }
+  ::-webkit-scrollbar-thumb  { background: #1e2d4a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00d4ff44; }
+}
+
+@layer components {
+  .card {
+    @apply bg-cyber-card border border-cyber-border rounded-xl p-5;
+  }
+
+  .card-glow {
+    @apply card shadow-cyber;
+  }
+
+  .btn-primary {
+    @apply bg-cyber-accent text-cyber-bg font-semibold px-4 py-2 rounded-lg 
+           hover:bg-opacity-80 transition-all duration-200 text-sm;
+  }
+
+  .btn-ghost {
+    @apply border border-cyber-border text-cyber-text px-4 py-2 rounded-lg
+           hover:border-cyber-accent hover:text-cyber-accent transition-all duration-200 text-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-normal   { @apply badge bg-cyber-success/15 text-cyber-success; }
+  .badge-attack   { @apply badge bg-cyber-danger/20 text-cyber-danger; }
+  .badge-low      { @apply badge bg-cyber-success/15 text-cyber-success; }
+  .badge-medium   { @apply badge bg-cyber-warning/15 text-cyber-warning; }
+  .badge-high     { @apply badge bg-cyber-danger/20 text-cyber-danger; }
+  .badge-critical { @apply badge bg-red-900/40 text-red-300; }
+
+  .stat-card {
+    @apply card flex flex-col gap-2 hover:shadow-cyber transition-shadow duration-300 cursor-default;
+  }
+
+  .table-row-attack {
+    @apply bg-cyber-danger/5 border-l-2 border-cyber-danger animate-fade-in;
+  }
+
+  .table-row-normal {
+    @apply hover:bg-white/[0.02] border-l-2 border-transparent animate-fade-in;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-cyber-muted hover:text-cyber-text hover:bg-white/5 transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item text-cyber-accent bg-cyber-accent/10 border border-cyber-accent/20;
+  }
+
+  .input-cyber {
+    @apply bg-cyber-bg border border-cyber-border rounded-lg px-3 py-2 text-sm
+           text-cyber-text placeholder-cyber-muted outline-none
+           focus:border-cyber-accent focus:ring-1 focus:ring-cyber-accent/30 transition-all;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-white flex items-center gap-2;
+  }
+}
+
+/* Scanline overlay effect */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glow text */
+.text-glow { text-shadow: 0 0 20px currentColor; }
+
+/* Cyber grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

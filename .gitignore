@@ -1,0 +1,95 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Often these are Python scripts that always need to be shared
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+pytestdebuglog.txt
+
+# Environments
+.venv
+venv/
+ENV/
+env/
+interface_config.json
+
+# Logs
+backend/logs/
+frontend/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+.eslintcache
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDEs
+.vscode/
+.idea/
+
+# --- PROJECT SPECIFIC ---
+
+# Machine Learning Artifacts (Large Files)
+backend/data/raw/*.csv
+backend/data/*.db
+backend/models/*.pkl
+backend/data/output/*.pkl
+backend/data/output/*.csv
+data/*.csv
+
+# Environment Secrets
+.env
+.env.production
+.env.local

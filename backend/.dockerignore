@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+nids_api.log
+# Do not copy massive raw datasets into the container context
+data/*.csv
+data/**/*.csv
+data/**/*.pcap
